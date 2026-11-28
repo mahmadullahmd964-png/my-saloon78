@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    match /users/{id} {
+      allow read: if signedIn() && (request.auth.uid == id || isAdmin());
+      allow create: if signedIn() && ((request.auth.uid == id && request.resource.data.role == 'customer') || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+    match /services/{id}  { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /notices/{id}   { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /settings/{id}  { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /reports/{id}   { allow read, write: if isAdmin(); }
+    match /orders/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'submitted';
+      allow update, delete: if isAdmin();
+    }
+    match /slots/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+  }
+}

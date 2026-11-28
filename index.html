@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>MY SALOON</title>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#111;--line:#2b2417;--gold:#d4af37;--gold2:#f3d98b;--tx:#f5f1e6;--mut:#a39a82;--bad:#e5484d;--ok:#3fb950}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Playfair Display',serif;margin:.2em 0}
+.gold{color:var(--gold)}
+#app{max-width:980px;margin:auto;min-height:100vh}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.logo{width:min(62vw,260px);border-radius:50%}
+.by{font:2rem Pacifico,cursive;margin-top:14px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#7bf59b,#4dd2ff,#c77dff,#ff5f6d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){.by{animation:none}}
+header{position:sticky;top:0;z-index:5;background:#000e;backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:50%}header b{flex:1;font:700 1.2rem 'Playfair Display',serif;color:var(--gold)}
+.ic{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;width:40px;height:40px;font-size:22px;cursor:pointer}
+main{padding:14px 14px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:190px;background:none;border:0;color:var(--mut);padding:13px 4px;font:600 .8rem Inter;cursor:pointer;border-top:3px solid transparent}
+nav button.on{color:var(--gold);border-top-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.grid .card{margin:0;display:flex;flex-direction:column;gap:4px}
+.bn{font-family:'Noto Sans Bengali',sans-serif;color:var(--gold2);font-weight:500}.pr{font-weight:600;margin:6px 0 8px}
+.btn{background:linear-gradient(135deg,#b8902a,#f3d98b);color:#000;border:0;border-radius:10px;padding:11px 16px;font:600 .95rem Inter;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}.btn.bad{background:var(--bad);color:#fff}.btn.sm{padding:8px 12px;font-size:.85rem}
+.btn:focus-visible,.ic:focus-visible,nav button:focus-visible,.sl:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input,textarea,select{width:100%;background:#0b0b0b;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px;font:inherit;margin:4px 0 10px}
+input:focus,textarea:focus{outline:2px solid var(--gold)}label{font-size:.8rem;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font:600 .9rem Inter;cursor:pointer}.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.note{background:#1a1505;border:1px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:12px}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.75rem;border:1px solid var(--gold);color:var(--gold)}.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{border-color:var(--bad);color:var(--bad)}
+.mut{color:var(--mut);font-size:.85rem}.empty{color:var(--mut);text-align:center;padding:30px 0}
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#0d0d0d;border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 12px}
+.sl{background:#0b0b0b;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:9px 4px;font:.8rem Inter;cursor:pointer}.sl.on{background:var(--gold);color:#000;border-color:var(--gold)}.sl:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.qr{width:min(100%,340px);display:block;margin:10px auto;background:#fff;padding:10px;border-radius:12px}
+ol{padding-left:20px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{height:8px;border-radius:4px;background:var(--bad);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#000;padding:10px 16px;border-radius:10px;font-weight:600;z-index:40;display:none;max-width:90vw}
+</style></head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== 1. PASTE YOUR FIREBASE WEB APP CONFIG HERE =====
+const CFG={apiKey:"AIzaSyCm5w2VfakyRYltJobadO5eON3vt6DqvwU",authDomain:"my-saloon-e941c.firebaseapp.com",projectId:"my-saloon-e941c",storageBucket:"my-saloon-e941c.firebasestorage.app",messagingSenderId:"535621315147",appId:"1:535621315147:web:db64cea84fc0c7bf2c3bce"};
+// ======================================================
+firebase.initializeApp(CFG);const sec=firebase.initializeApp(CFG,'sec');
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ph=s=>String(s||'').replace(/\D/g,'').slice(-10),mail=s=>s.includes('@')?s.trim():ph(s)+'@mysaloon.app';
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmt=m=>{let h=Math.floor(m/60),a=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m%60).padStart(2,'0')+' '+a};
+const SL=(a,b)=>{const r=[];for(let m=a;m<=b;m+=30)r.push({m,t:fmt(m)+' to '+fmt(m+20)});return r};
+const H1=SL(570,810),H2=SL(960,1200);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',3200)};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+let me=null,ready=false,splash=false,reg=false,tab='svc',sub='submitted',lt='in',unsubs=[];
+let C={svc:[],orders:[],notices:[],pay:{},contact:{},users:[],reports:[]};
+const isAdmin=()=>me&&me.role==='admin';
+setTimeout(()=>{splash=true;render()},2800);
+
+auth.onAuthStateChanged(async u=>{
+  if(reg)return;stop();
+  if(!u){me=null;ready=true;return render()}
+  const d=await db.collection('users').doc(u.uid).get();
+  if(!d.exists){await auth.signOut();toast('This account is not set up. Contact the salon.');return}
+  me={id:u.uid,...d.data()};tab=isAdmin()?'ord':'svc';listen();ready=true;render();
+});
+function stop(){unsubs.forEach(f=>f());unsubs=[];C={svc:[],orders:[],notices:[],pay:{},contact:{},users:[],reports:[]}}
+function listen(){
+  const on=(q,f)=>unsubs.push(q.onSnapshot(f,e=>console.error(e)));
+  const list=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+  on(db.collection('services'),s=>{C.svc=list(s).sort((a,b)=>(a.o||0)-(b.o||0));render()});
+  on(db.collection('notices'),s=>{C.notices=list(s).sort((a,b)=>b.t-a.t);render()});
+  on(db.doc('settings/pay'),d=>{C.pay=d.data()||{};render()});
+  on(db.doc('settings/contact'),d=>{C.contact=d.data()||{};render()});
+  on(isAdmin()?db.collection('orders'):db.collection('orders').where('uid','==',me.id),s=>{C.orders=list(s).sort((a,b)=>b.t-a.t);render()});
+  if(isAdmin()){
+    on(db.collection('users'),s=>{C.users=list(s).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));render()});
+    on(db.collection('reports'),s=>{C.reports=list(s).sort((a,b)=>b.id<a.id?-1:1);render()});
+  }
+}
+/* ---------- views ---------- */
+function render(){
+  const keep={};document.querySelectorAll('#app input,#app textarea').forEach(e=>{if(e.id&&e.type!=='file')keep[e.id]=e.value});
+  $('#app').innerHTML=!ready||!splash?splashV():!me?loginV():shell();
+  for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}
+}
+const splashV=()=>`<div class="center"><img class="logo" src="logo.png" alt="MY SALOON logo"><h1 class="gold" style="font-size:2rem">MY SALOON</h1><div class="by">Created by MAHMADULLAH</div></div>`;
+const loginV=()=>`<div class="center"><img class="logo" style="width:130px" src="logo.png" alt="">
+<div style="width:100%;max-width:380px;text-align:left"><div class="tabs" style="margin-top:14px"><button class="${lt=='in'?'on':''}" onclick="lt='in';render()">Login</button><button class="${lt=='up'?'on':''}" onclick="lt='up';render()">Create account</button></div>
+${lt=='in'?`<label>Mobile number or email</label><input id="li" autocomplete="username" inputmode="email"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"><button class="btn" style="width:100%" onclick="doLogin()">Login</button>`
+:`<label>Full name</label><input id="rn" autocomplete="name"><label>Mobile number</label><input id="rp" inputmode="numeric" maxlength="10" autocomplete="tel"><label>Password (6 digits)</label><input id="rw" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><button class="btn" style="width:100%" onclick="doReg()">Create account</button>`}</div></div>`;
+function shell(){
+  const T=isAdmin()?[['ord','Orders'],['not','Notice'],['rep','Report'],['usr','Users'],['svc','Services']]:[['svc','Services'],['ord','My orders'],['not','Notices']];
+  return `<header><img src="logo.png" alt=""><b>MY SALOON</b><button class="ic" aria-label="Menu" onclick="menu()">&#8942;</button></header><main>${body()}</main><nav>${T.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render();scrollTo(0,0)">${t[1]}</button>`).join('')}</nav>`;
+}
+function body(){
+  if(isAdmin())return {ord:aOrd,not:notices,rep:aRep,usr:aUsr,svc:aSvc}[tab]();
+  return {svc:cSvc,ord:cOrd,not:notices}[tab]();
+}
+const price=p=>p>0?'&#8377;'+p:'Price not set';
+const cSvc=()=>(C.notices[0]?`<div class="note"><b>Notice</b><br>${esc(C.notices[0].text)}</div>`:'')+(C.svc.length?`<div class="grid">${C.svc.map(s=>`<div class="card"><h3>${esc(s.en)}</h3><div class="bn">${esc(s.bn)}</div><div class="pr">${price(s.price)}</div><button class="btn" onclick="openBook('${s.id}')">Book now</button></div>`).join('')}</div>`:'<p class="empty">No services are listed yet.</p>');
+const stT={submitted:['Waiting for approval',''],confirmed:['Confirmed','ok'],rejected:['Rejected','no']};
+const cOrd=()=>C.orders.length?C.orders.map(o=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(o.svc)}</b><span class="chip ${stT[o.status][1]}">${stT[o.status][0]}</span></div><div class="mut">Order ${esc(o.no)}</div><div>${esc(o.date)}, ${esc(o.slot)}</div><div class="mut">${price(o.price)} &middot; ${o.pay=='UPI'?'Paying by UPI QR':'Paying cash at salon'}</div><div class="row" style="margin-top:8px">${C.contact.phone?`<a class="btn sm" href="tel:${esc(C.contact.phone)}">Call salon</a>`:''}${o.pay=='UPI'?`<button class="btn sm ghost" onclick="showModal(payHtml()+'<button class=btn onclick=closeM()>Close</button>')">Payment instructions</button>`:''}</div></div>`).join(''):'<p class="empty">No bookings yet. Pick a service to book.</p>';
+function notices(){
+  return (isAdmin()?`<div class="card"><label>New notice for customers</label><textarea id="nt" rows="3"></textarea><button class="btn" onclick="addNotice()">Publish notice</button></div>`:'')+
+  (C.notices.length?C.notices.map(n=>`<div class="card"><div>${esc(n.text)}</div><div class="mut">${new Date(n.t).toLocaleString()}</div>${isAdmin()?`<button class="btn sm bad" style="margin-top:8px" onclick="delDoc('notices','${n.id}')">Delete</button>`:''}</div>`).join(''):'<p class="empty">No notices.</p>');
+}
+function aOrd(){
+  const L=C.orders.filter(o=>o.status==sub&&(sub=='submitted'||Date.now()-(o.dt||0)<864e5));
+  const lab={submitted:'Submitted orders',confirmed:'Confirmed',rejected:'Rejected'};
+  return `<div class="tabs">${Object.keys(lab).map(k=>`<button class="${sub==k?'on':''}" onclick="sub='${k}';render()">${lab[k]}</button>`).join('')}</div>`+(sub!='submitted'?'<p class="mut">Shown for 24 hours, then moved to Report.</p>':'')+
+  (L.length?L.map(o=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(o.svc)} &ndash; ${price(o.price)}</b><span class="mut">${esc(o.no)}</span></div><div>${esc(o.name)} &middot; ${esc(o.phone)}</div><div>${esc(o.date)}, ${esc(o.slot)}</div><div class="mut">Customer chose: ${o.pay=='UPI'?'UPI QR':'Cash at salon'}</div><div class="row" style="margin-top:8px"><a class="btn sm ghost" href="tel:${esc(o.phone)}">Call</a>${o.status=='submitted'?`<button class="btn sm" onclick="decide('${o.id}','confirmed')">Confirm</button><button class="btn sm bad" onclick="decide('${o.id}','rejected')">Reject</button>`:''}</div></div>`).join(''):'<p class="empty">Nothing here.</p>');
+}
+function aRep(){
+  const n=x=>x||0;
+  return C.reports.length?C.reports.map(r=>{const t=n(r.confirmed)+n(r.rejected);return `<div class="card"><b>${r.id==today()?'Today, ':''}${esc(r.id)}</b><div class="bar" title="Confirmed vs rejected"><i style="width:${t?n(r.confirmed)/t*100:0}%"></i></div><table><tr><td>Confirmed orders</td><td>${n(r.confirmed)}</td></tr><tr><td>Rejected orders</td><td>${n(r.rejected)}</td></tr><tr><td>Paid by UPI QR (${n(r.upiCount)})</td><td>&#8377;${n(r.upiAmount)}</td></tr><tr><td>Paid by cash (${n(r.cashCount)})</td><td>&#8377;${n(r.cashAmount)}</td></tr><tr><th>Total</th><th>&#8377;${n(r.upiAmount)+n(r.cashAmount)}</th></tr></table></div>`}).join(''):'<p class="empty">Reports appear after you confirm or reject orders.</p>';
+}
+const aUsr=()=>`<div class="card"><h3>Add customer</h3><label>Name</label><input id="an"><label>Phone number (login ID)</label><input id="ap" inputmode="numeric" maxlength="10"><label>Password (6 digits)</label><input id="aw" inputmode="numeric" maxlength="6"><button class="btn" onclick="addUser()">Create customer</button></div>`+
+  (C.users.filter(u=>u.role!='admin').map(u=>`<div class="card"><b>${esc(u.name)}</b><div class="mut">${esc(u.phone)}</div><div class="row" style="margin-top:8px"><a class="btn sm ghost" href="tel:${esc(u.phone)}">Call</a><button class="btn sm" onclick="history_('${u.id}')">Booking history</button><button class="btn sm bad" onclick="removeUser('${u.id}')">Remove</button></div></div>`).join('')||'<p class="empty">No customers yet.</p>');
+const aSvc=()=>`<div class="card"><h3>Add service</h3><label>Name (English)</label><input id="sn"><label>Name (Bengali)</label><input id="sb"><label>Price (&#8377;)</label><input id="sp" type="number" inputmode="numeric" min="0"><button class="btn" onclick="addSvc()">Add service</button></div>`+
+  (C.svc.length?C.svc.map(s=>`<div class="card"><b>${esc(s.en)}</b> <span class="bn">${esc(s.bn)}</span><label style="display:block;margin-top:8px">Service charge (&#8377;)</label><div class="row"><input id="pr_${s.id}" type="number" min="0" value="${s.price||''}" style="width:130px;margin:0"><button class="btn sm" onclick="savePrice('${s.id}')">Update</button><button class="btn sm bad" onclick="if(confirm('Delete this service?'))delDoc('services','${s.id}')">Delete</button></div></div>`).join(''):`<button class="btn" onclick="seedSvc()">Add the 5 standard services</button>`);
+/* ---------- modal ---------- */
+function showModal(h){closeM();const d=document.createElement('div');d.id='m';d.className='ov';d.onclick=e=>{if(e.target==d)closeM()};d.innerHTML=`<div class="sheet" role="dialog">${h}</div>`;document.body.appendChild(d)}
+const closeM=()=>{const m=$('#m');if(m)m.remove()};
+function menu(){showModal(`<h2>Menu</h2><div style="display:grid;gap:10px">${isAdmin()?`<button class="btn ghost" onclick="payAdmin()">Payment QR code</button><button class="btn ghost" onclick="contactAdmin()">Contact details</button>`:`<button class="btn ghost" onclick="contactView()">Contact me</button>`}<button class="btn" onclick="closeM();auth.signOut()">Log out</button></div>`)}
+/* ---------- auth ---------- */
+async function doLogin(){try{await auth.signInWithEmailAndPassword(mail($('#li').value),$('#lp').value)}catch(e){toast('Wrong phone/email or password')}}
+async function doReg(){
+  const n=$('#rn').value.trim(),p=ph($('#rp').value),w=$('#rw').value;
+  if(!n||p.length!=10)return toast('Enter your name and 10-digit mobile number');
+  if(!/^\d{6}$/.test(w))return toast('Password must be exactly 6 digits');
+  reg=true;
+  try{const c=await auth.createUserWithEmailAndPassword(mail(p),w),u={name:n,phone:p,role:'customer',createdAt:Date.now()};
+    await db.collection('users').doc(c.user.uid).set(u);me={id:c.user.uid,...u};reg=false;tab='svc';listen();render()}
+  catch(e){reg=false;toast(e.code=='auth/email-already-in-use'?'This number already has an account. Please log in.':'Could not create account. Try again.')}
+}
+/* ---------- booking ---------- */
+let bk={};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const dis=m=>bk.taken.includes(m)||(bk.date==today()&&m<=nowM());
+function openBook(id){bk={s:C.svc.find(x=>x.id==id),name:me.name,phone:me.phone,date:'',m:null,pay:'UPI',taken:[]};drawBook()}
+async function pickDate(v){bk.date=v;bk.m=null;bk.taken=[];drawBook();if(!v)return;const q=await db.collection('slots').where('date','==',v).get();bk.taken=q.docs.map(d=>d.data().m);drawBook()}
+function drawBook(){
+  const grp=(t,H)=>`<b>${t}</b><div class="slots">${H.map(x=>`<button class="sl ${bk.m==x.m?'on':''}" ${dis(x.m)?'disabled':''} onclick="bk.m=${x.m};drawBook()">${x.t}</button>`).join('')}</div>`;
+  const max=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+  showModal(`<h2>${esc(bk.s.en)} <span class="bn">${esc(bk.s.bn)}</span></h2><div class="pr">${price(bk.s.price)}</div>
+  <label>Customer name</label><input value="${esc(bk.name)}" oninput="bk.name=this.value"><label>Mobile number</label><input value="${esc(bk.phone)}" inputmode="numeric" maxlength="10" oninput="bk.phone=this.value">
+  <label>Date</label><input type="date" min="${today()}" max="${max}" value="${bk.date}" onchange="pickDate(this.value)">
+  ${bk.date?grp('1st half',H1)+grp('2nd half',H2):'<p class="mut">Choose a date to see time slots.</p>'}
+  <b>Payment option</b><div class="tabs" style="margin-top:6px"><button class="${bk.pay=='UPI'?'on':''}" onclick="bk.pay='UPI';drawBook()">Through UPI QR</button><button class="${bk.pay=='CASH'?'on':''}" onclick="bk.pay='CASH';drawBook()">Pay cash</button></div>
+  <div class="row"><button class="btn" onclick="placeOrder()">Submit order</button><button class="btn ghost" onclick="closeM()">Cancel</button></div>`);
+}
+async function placeOrder(){
+  if(!bk.name.trim()||ph(bk.phone).length!=10||!bk.date||bk.m==null)return toast('Fill name, mobile number, date and time slot');
+  const sl=[...H1,...H2].find(x=>x.m==bk.m),no='MS'+Math.floor(1e5+Math.random()*9e5),sid=bk.date+'_'+bk.m;
+  const o={uid:me.id,no,name:bk.name.trim(),phone:ph(bk.phone),svc:bk.s.en,price:bk.s.price||0,date:bk.date,slot:sl.t,sid,pay:bk.pay,status:'submitted',t:Date.now()};
+  try{const b=db.batch();b.set(db.doc('slots/'+sid),{date:bk.date,m:bk.m,uid:me.id});b.set(db.collection('orders').doc(),o);await b.commit();
+    tab='ord';render();
+    showModal(`<h2>Order submitted</h2><p>Your order number is <b class="gold">${no}</b><br>${esc(o.svc)}, ${esc(o.date)}, ${esc(o.slot)}</p>${o.pay=='UPI'?payHtml():'<p>You chose to pay cash. Please pay at the salon.</p>'}<button class="btn" onclick="closeM()">Done</button>`);
+  }catch(e){toast('That time slot was just taken. Please pick another.');pickDate(bk.date)}
+}
+function payHtml(){return `<h3>Pay with UPI QR</h3>${C.pay.qr?`<img class="qr" src="${C.pay.qr}" alt="MY SALOON UPI QR code">`:'<p class="mut">The salon has not added a QR code yet. Please pay at the salon.</p>'}
+<ol><li>Open any UPI payment application.</li><li>Scan the MY SALOON QR code.</li><li>Enter the required payment amount.</li><li>Complete the payment.</li><li>Visit the salon and show the successful payment screen or transaction history to the owner.</li></ol>
+<div class="note">Payment verification is not available inside this application. Please show your successful payment proof directly to the salon owner.</div>`}
+/* ---------- contact ---------- */
+function contactView(){const c=C.contact,wa=String(c.whatsapp||'').replace(/\D/g,''),row=(l,h,t)=>h?`<a class="btn ghost" style="display:block;margin-bottom:8px" href="${esc(h)}" target="_blank" rel="noopener">${l}: ${esc(t)}</a>`:'';
+  showModal(`<h2>Contact me</h2>${row('Call',c.phone&&'tel:'+c.phone,c.phone)}${row('WhatsApp',wa&&'https://wa.me/'+(wa.length==10?'91':'')+wa,c.whatsapp)}${row('Google Map',c.map&&safeUrl(c.map),'Open location')}${row('Email',c.gmail&&'mailto:'+c.gmail,c.gmail)}${c.phone||c.whatsapp||c.map||c.gmail?'':'<p class="mut">Contact details have not been added yet.</p>'}<button class="btn" onclick="closeM()">Close</button>`)}
+function contactAdmin(){const c=C.contact;showModal(`<h2>Contact details</h2><label>Phone number</label><input id="cp" inputmode="tel" value="${esc(c.phone)}"><label>WhatsApp number</label><input id="cw" inputmode="tel" value="${esc(c.whatsapp)}"><label>Google Map link</label><input id="cm" value="${esc(c.map)}"><label>Gmail</label><input id="cg" type="email" value="${esc(c.gmail)}"><button class="btn" onclick="saveContact()">Save contact</button>`)}
+async function saveContact(){await db.doc('settings/contact').set({phone:$('#cp').value.trim(),whatsapp:$('#cw').value.trim(),map:$('#cm').value.trim(),gmail:$('#cg').value.trim()});closeM();toast('Contact saved')}
+/* ---------- admin: payment QR ---------- */
+function payAdmin(){showModal(`<h2>Payment QR code</h2>${C.pay.qr?`<img class="qr" src="${C.pay.qr}" alt="Current QR">`:'<p class="mut">No QR code uploaded yet.</p>'}<label>Upload your UPI QR image</label><input id="qf" type="file" accept="image/*" onchange="upQR(this.files[0])"><p class="mut">Customers see this exact image, scan it and enter the amount themselves.</p>`)}
+function toData(f,type){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL(type,.92))};i.onerror=no;i.src=URL.createObjectURL(f)})}
+async function upQR(f){if(!f)return;try{let d=await toData(f,'image/png');if(d.length>900000)d=await toData(f,'image/jpeg');await db.doc('settings/pay').set({qr:d});toast('QR code saved');payAdmin()}catch(e){toast('Could not save the image')}}
+/* ---------- admin actions ---------- */
+async function decide(id,st){
+  const o=C.orders.find(x=>x.id==id),b=db.batch(),r={},u=o.pay=='UPI';
+  b.update(db.doc('orders/'+id),{status:st,dt:Date.now()});
+  if(st=='confirmed'){r.confirmed=FV.increment(1);r[u?'upiAmount':'cashAmount']=FV.increment(o.price||0);r[u?'upiCount':'cashCount']=FV.increment(1)}
+  else{r.rejected=FV.increment(1);b.delete(db.doc('slots/'+o.sid))}
+  b.set(db.doc('reports/'+today()),r,{merge:true});
+  try{await b.commit();toast(st=='confirmed'?'Order confirmed':'Order rejected')}catch(e){toast('Could not update order')}
+}
+async function addNotice(){const t=$('#nt').value.trim();if(!t)return toast('Write a notice first');await db.collection('notices').add({text:t,t:Date.now()});$('#nt').value='';toast('Notice published')}
+const delDoc=async(c,id)=>{try{await db.doc(c+'/'+id).delete()}catch(e){toast('Could not delete')}};
+async function addUser(){
+  const n=$('#an').value.trim(),p=ph($('#ap').value),w=$('#aw').value;
+  if(!n||p.length!=10)return toast('Enter name and 10-digit phone number');if(!/^\d{6}$/.test(w))return toast('Password must be 6 digits');
+  try{const c=await sec.auth().createUserWithEmailAndPassword(mail(p),w);await db.collection('users').doc(c.user.uid).set({name:n,phone:p,role:'customer',createdAt:Date.now()});await sec.auth().signOut();['an','ap','aw'].forEach(i=>$('#'+i).value='');toast('Customer account created')}
+  catch(e){toast(e.code=='auth/email-already-in-use'?'This phone number already has an account':'Could not create account')}
+}
+const removeUser=id=>{if(confirm('Remove this customer profile? They will no longer be able to log in.'))delDoc('users',id)};
+async function history_(id){const q=await db.collection('orders').where('uid','==',id).get(),L=q.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t);
+  showModal(`<h2>Booking history</h2>${L.length?L.map(o=>`<div class="card"><b>${esc(o.svc)}</b> <span class="chip ${stT[o.status][1]}">${stT[o.status][0]}</span><div class="mut">${esc(o.no)} &middot; ${esc(o.date)}, ${esc(o.slot)} &middot; ${price(o.price)}</div></div>`).join(''):'<p class="empty">No bookings yet.</p>'}<button class="btn" onclick="closeM()">Close</button>`)}
+async function addSvc(){const en=$('#sn').value.trim();if(!en)return toast('Enter the service name');await db.collection('services').add({en,bn:$('#sb').value.trim(),price:Math.max(0,+$('#sp').value||0),o:Date.now()});['sn','sb','sp'].forEach(i=>$('#'+i).value='');toast('Service added')}
+async function savePrice(id){await db.doc('services/'+id).update({price:Math.max(0,+$('#pr_'+id).value||0)});toast('Price updated')}
+async function seedSvc(){const S=[['HAIR CUT','চুল কাটা'],['HAIR SPA','চুলের স্পা'],['FACE CLEAN','মুখ পরিষ্কার'],['HEAD MASSAGE','মাথা মালিশ'],['BEARD CUTTING','দাড়ি কাটা']],b=db.batch();S.forEach((s,i)=>b.set(db.collection('services').doc(),{en:s[0],bn:s[1],price:0,o:i}));await b.commit();toast('Services added. Now set each price.')}
+if(CFG.apiKey==='YOUR_API_KEY'){document.addEventListener('DOMContentLoaded',()=>{$('#app').innerHTML='<div class="center"><img class="logo" style="width:120px" src="logo.png" alt=""><h2 class="gold">Almost ready</h2><p>Paste your Firebase config into <b>index.html</b> (the CFG block near the top).</p></div>'})}
+</script></body></html>
